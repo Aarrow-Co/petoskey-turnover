@@ -278,6 +278,7 @@ p { margin: 0 0 1em; }
 .checks label:has(input:checked) { border-color: var(--lake-600); background: var(--lake-100); }
 .checks label:has(input:focus-visible) { outline: 3px solid var(--focus); outline-offset: 2px; }
 .checks input { width: 18px; height: 18px; margin: 0; }
+.honey { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
 .form-status { margin: 0; font-size: .95rem; min-height: 1.4em; }
 .form-status.ok { color: var(--success); }
 .form-status.err { color: var(--error); }

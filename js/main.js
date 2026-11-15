@@ -91,6 +91,21 @@
     ].join("\n");
   };
 
+  // Mail link carrying everything the visitor typed, for when sending fails
+  const mailtoFor = (data) => {
+    const subject = encodeURIComponent(`Quote request: ${data.get("town")} rental`);
+    return `mailto:${email}?subject=${subject}&body=${encodeURIComponent(summarize(data))}`;
+  };
+
+  const showFailure = (data) => {
+    status.className = "form-status err";
+    status.textContent = "We couldn't send that. Your details are still here, so you can try again, or ";
+    const link = document.createElement("a");
+    link.href = mailtoFor(data);
+    link.textContent = "email them to us instead";
+    status.append(link, ".");
+  };
+
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
     const badCount = validate();
@@ -102,14 +117,27 @@
     const data = new FormData(form);
     const endpoint = form.dataset.endpoint;
 
-    // No backend configured yet: fall back to the visitor's email app.
+    // No form service configured: hand off to the visitor's email app.
     if (!endpoint) {
-      const subject = encodeURIComponent(`Quote request: ${data.get("town")} rental`);
-      const body = encodeURIComponent(summarize(data));
-      window.location.href = `mailto:${email}?subject=${subject}&body=${body}`;
+      window.location.href = mailtoFor(data);
       setStatus(`Your email app should open with the details filled in. If it doesn't, email ${email} or call us.`, "ok");
       return;
     }
+
+    // FormSubmit (formsubmit.co) emails each submission to the owner.
+    const payload = {
+      _subject: `New quote request: ${data.get("town")} rental`,
+      _template: "table",
+      _honey: data.get("_honey") || "",
+      name: data.get("name"),
+      email: data.get("email"),
+      phone: data.get("phone") || "-",
+      town: data.get("town"),
+      bedrooms: data.get("bedrooms"),
+      bathrooms: data.get("bathrooms"),
+      services: data.getAll("services").join(", ") || "Not specified",
+      message: data.get("message") || "-",
+    };
 
     submit.disabled = true;
     submit.textContent = "Sending…";
@@ -117,15 +145,16 @@
     try {
       const res = await fetch(endpoint, {
         method: "POST",
-        body: data,
-        headers: { Accept: "application/json" },
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify(payload),
       });
-      if (!res.ok) throw new Error(res.statusText);
+      const result = await res.json().catch(() => ({}));
+      if (!res.ok || String(result.success) === "false") throw new Error(result.message || res.statusText);
       form.reset();
       setStatus("Thanks! We'll reply within one business day.", "ok");
     } catch {
-      // Keep what the visitor typed so they can retry
-      setStatus(`We couldn't send that. Your details are still here: try again, or email ${email}.`, "err");
+      // Leave the form filled in so nothing the visitor typed is lost
+      showFailure(data);
     } finally {
       submit.disabled = false;
       submit.textContent = "Request my quote";

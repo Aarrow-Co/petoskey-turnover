@@ -257,15 +257,20 @@
           <h2>Tell us about your rental</h2>
           <p>Share a few details and we'll reply within one business day with a per-turnover price.</p>
           <ul class="contact-list">
-            <!-- TODO: replace with real contact details -->
+            <!-- TODO: phone is a placeholder until the 231 Google Voice number is set up; replace the email and hours too -->
             <li><span>Phone</span> <a href="tel:+12315550100">(231) 555-0100</a></li>
             <li><span>Email</span> <a href="mailto:hello@petoskeyturnover.com">hello@petoskeyturnover.com</a></li>
             <li><span>Hours</span> 7 days a week, 8 AM to 6 PM</li>
           </ul>
         </div>
 
-        <!-- TODO: set data-endpoint to a form backend (e.g. Formspree) to receive submissions. Without it, the form opens the visitor's email app. -->
-        <form class="quote-form" id="quote-form" data-endpoint="" data-email="hello@petoskeyturnover.com" novalidate>
+        <!-- Submissions go to FormSubmit, which emails them to the owner.
+             TODO: the first submission sends an activation email to aarrowco@gmail.com; confirm it or nothing is delivered.
+             TODO: that email includes a random-string alias. Replace the address in data-endpoint with it
+                   (https://formsubmit.co/ajax/<alias>) so the address is no longer in the page code. -->
+        <form class="quote-form" id="quote-form" data-endpoint="https://formsubmit.co/ajax/aarrowco@gmail.com" data-email="hello@petoskeyturnover.com" novalidate>
+          <!-- Spam trap: hidden from people, bots fill it in and FormSubmit drops the submission -->
+          <input type="text" name="_honey" class="honey" tabindex="-1" autocomplete="off" aria-hidden="true">
           <div class="field-row">
             <div class="field">
               <label for="f-name">Name</label>

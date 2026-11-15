@@ -24,8 +24,12 @@ python3 -m http.server 8000
 
 Search `index.html` for `TODO`:
 
-- **Contact details**: the phone number, email and hours are placeholders.
-- **Quote form backend**: set `data-endpoint` on `#quote-form` to a form service URL (Formspree, Basin, Getform, etc.). Until it is set, submitting the form opens the visitor's email app with the details pre-filled and addressed to `data-email`.
+- **Contact details**: the phone number is a placeholder until the 231-area Google Voice number is ready. The email address and hours shown on the page are placeholders too.
+- **Quote form**: submissions (the full form, plus the town and bedrooms carried over from the hero quote starter) are sent through [FormSubmit](https://formsubmit.co) and emailed to aarrowco@gmail.com. No account is needed, but:
+  1. **Activate it.** The first submission does not get delivered: FormSubmit sends an activation email to aarrowco@gmail.com, and that link has to be confirmed before any quote requests arrive. Send one test request after deploying to trigger it.
+  2. **Hide the address.** The activation email also gives a random-string alias. Replace the address in `data-endpoint` on `#quote-form` with it (`https://formsubmit.co/ajax/<alias>`) so the email address no longer appears in the page code.
+  
+  If sending fails, the form keeps everything the visitor typed and offers a pre-filled email to `data-email` instead. If `data-endpoint` is emptied, the form falls back to opening the visitor's email app.
 - **Claims**: the "Local, consistent, and accountable" list (insured, background-checked, consistent crews) must match what the business can actually promise.
 - **Service area and services**: adjust the town lists (hero quote starter, service area, and quote form) and the services list to match what the business offers.
 - **Sample report**: the "Lakeview Cottage" card in the hero is labelled as a sample; swap in a real (anonymised) report if you have one.
