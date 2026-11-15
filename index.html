@@ -12,7 +12,7 @@
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
   <script type="application/ld+json">
   {
@@ -53,21 +53,42 @@
     <section class="hero">
       <div class="container hero-inner">
         <div class="hero-copy">
-          <p class="eyebrow">Vacation rental cleaning · Northern Michigan</p>
           <h1>Guest-ready between every checkout and check-in.</h1>
-          <p class="lede">We handle the turnover so you don't have to: cleaning, linens, restocking and a photo report after every visit, for short-term rentals from Petoskey to Charlevoix.</p>
-          <div class="hero-actions">
-            <a class="btn" href="#quote">Get a free quote</a>
-            <a class="btn btn-ghost" href="#how">See how it works</a>
-          </div>
+          <p class="lede">Turnover cleaning for vacation rentals from Petoskey to Charlevoix: cleaning, linens, restocking and a photo report after every visit.</p>
+
+          <form class="starter" id="quote-starter" aria-label="Start a quote">
+            <label class="starter-field">
+              <span>Where's the rental?</span>
+              <select name="town" required>
+                <option value="">Choose a town</option>
+                <option>Petoskey</option>
+                <option>Harbor Springs</option>
+                <option>Bay View</option>
+                <option>Bay Harbor</option>
+                <option>Charlevoix</option>
+                <option>Boyne City</option>
+                <option>Walloon Lake</option>
+                <option>Alanson</option>
+                <option>Conway</option>
+                <option>Other</option>
+              </select>
+            </label>
+            <label class="starter-field starter-small">
+              <span>Bedrooms</span>
+              <input type="number" name="bedrooms" min="0" max="20" inputmode="numeric" placeholder="3">
+            </label>
+            <button class="btn" type="submit">Start my quote</button>
+          </form>
+
           <ul class="hero-points">
             <li>Same-day turnovers</li>
             <li>Photo report every visit</li>
             <li>Works with Airbnb &amp; VRBO calendars</li>
           </ul>
         </div>
-        <div class="hero-card" aria-hidden="true">
-          <div class="report">
+
+        <figure class="hero-card">
+          <div class="report" aria-hidden="true">
             <div class="report-head">
               <span class="dot"></span>
               <div>
@@ -84,7 +105,8 @@
             </ul>
             <p class="report-foot">Ready for 4:00 PM check-in</p>
           </div>
-        </div>
+          <figcaption>Sample of the report you get after every turnover</figcaption>
+        </figure>
       </div>
     </section>
 
@@ -92,42 +114,35 @@
     <section class="section" id="services">
       <div class="container">
         <div class="section-head">
-          <p class="eyebrow">Services</p>
           <h2>Everything a turnover needs</h2>
           <p>Book the full package or just the pieces you need. Every property gets its own checklist, built around how you host.</p>
         </div>
-        <div class="grid cards">
-          <article class="card">
-            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M5 21V10l7-6 7 6v11M9 21v-6h6v6"/></svg>
-            <h3>Turnover cleaning</h3>
-            <p>Top-to-bottom reset between guests: kitchens, baths, floors, surfaces, trash, and the small details reviewers notice.</p>
-          </article>
-          <article class="card">
-            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16v10H4zM4 11h16M8 7V5h8v2"/></svg>
-            <h3>Linens &amp; laundry</h3>
-            <p>Beds stripped and remade, towels swapped, laundry washed and folded on-site or swapped from our linen stock.</p>
-          </article>
-          <article class="card">
-            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12l-1 18H7zM9 7h6"/></svg>
-            <h3>Restocking</h3>
-            <p>Toilet paper, soap, coffee, dish tabs and other supplies kept topped up, with low-stock alerts before you run out.</p>
-          </article>
-          <article class="card">
-            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3l2-3h6l2 3h3v12H4zM12 17a4 4 0 1 0 0-8 4 4 0 0 0 0 8z"/></svg>
-            <h3>Inspection &amp; photo reports</h3>
-            <p>Timestamped photos after every visit, plus damage, missing-item and maintenance notes sent straight to you.</p>
-          </article>
-          <article class="card">
-            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/></svg>
-            <h3>Deep cleans</h3>
-            <p>Periodic deep cleans for ovens, fridges, baseboards, windows and upholstery to keep the property in five-star shape.</p>
-          </article>
-          <article class="card">
-            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M5 6l7 4 7-4M5 18l7-4 7 4"/></svg>
-            <h3>Seasonal open &amp; close</h3>
-            <p>Spring openings and fall closings for seasonal homes: deep clean, linens stored, and a walkthrough before guests arrive.</p>
-          </article>
-        </div>
+        <dl class="services">
+          <div>
+            <dt>Turnover cleaning</dt>
+            <dd>Top-to-bottom reset between guests: kitchens, baths, floors, surfaces, trash, and the small details reviewers notice.</dd>
+          </div>
+          <div>
+            <dt>Linens &amp; laundry</dt>
+            <dd>Beds stripped and remade, towels swapped, laundry washed and folded on-site or swapped from our linen stock.</dd>
+          </div>
+          <div>
+            <dt>Restocking</dt>
+            <dd>Toilet paper, soap, coffee, dish tabs and other supplies kept topped up, with low-stock alerts before you run out.</dd>
+          </div>
+          <div>
+            <dt>Inspection &amp; photo reports</dt>
+            <dd>Timestamped photos after every visit, plus damage, missing-item and maintenance notes sent straight to you.</dd>
+          </div>
+          <div>
+            <dt>Deep cleans</dt>
+            <dd>Periodic deep cleans for ovens, fridges, baseboards, windows and upholstery to keep the property in five-star shape.</dd>
+          </div>
+          <div>
+            <dt>Seasonal open &amp; close</dt>
+            <dd>Spring openings and fall closings for seasonal homes: deep clean, linens stored, and a walkthrough before guests arrive.</dd>
+          </div>
+        </dl>
       </div>
     </section>
 
@@ -135,27 +150,26 @@
     <section class="section section-alt" id="how">
       <div class="container">
         <div class="section-head">
-          <p class="eyebrow">How it works</p>
           <h2>Set it up once, then stop thinking about it</h2>
         </div>
         <ol class="steps">
           <li>
-            <span class="step-num">1</span>
+            <span class="step-num" aria-hidden="true">1</span>
             <h3>Walkthrough</h3>
             <p>We visit the property, learn your standards and build a custom checklist with you.</p>
           </li>
           <li>
-            <span class="step-num">2</span>
+            <span class="step-num" aria-hidden="true">2</span>
             <h3>Calendar sync</h3>
             <p>Share your Airbnb, VRBO or booking calendar and turnovers are scheduled automatically.</p>
           </li>
           <li>
-            <span class="step-num">3</span>
+            <span class="step-num" aria-hidden="true">3</span>
             <h3>We turn it over</h3>
             <p>Our team cleans, resets and restocks between checkout and the next check-in.</p>
           </li>
           <li>
-            <span class="step-num">4</span>
+            <span class="step-num" aria-hidden="true">4</span>
             <h3>You get the report</h3>
             <p>Photos and notes land in your inbox, so you know it's ready without driving over.</p>
           </li>
@@ -164,10 +178,10 @@
     </section>
 
     <!-- WHY US -->
+    <!-- TODO: confirm these claims (insurance, background checks, crews) match the business before launch -->
     <section class="section">
       <div class="container why">
         <div class="why-copy">
-          <p class="eyebrow">Why hosts choose us</p>
           <h2>Local, consistent, and accountable</h2>
           <p>Northern Michigan rentals have their own rhythm: packed summer weekends, fall color weekends, ski season and quiet shoulder months. We're based here, so we plan around it.</p>
         </div>
@@ -184,7 +198,6 @@
     <section class="section section-lake" id="area">
       <div class="container area">
         <div>
-          <p class="eyebrow">Service area</p>
           <h2>Serving the Little Traverse Bay region</h2>
           <p>Based in Petoskey and covering rentals across Emmet and Charlevoix counties. Outside this area? Ask us anyway.</p>
         </div>
@@ -206,7 +219,6 @@
     <section class="section" id="faq">
       <div class="container narrow">
         <div class="section-head">
-          <p class="eyebrow">FAQ</p>
           <h2>Questions hosts ask</h2>
         </div>
         <div class="faq">
@@ -242,7 +254,6 @@
     <section class="section section-alt" id="quote">
       <div class="container quote">
         <div class="quote-copy">
-          <p class="eyebrow">Free quote</p>
           <h2>Tell us about your rental</h2>
           <p>Share a few details and we'll reply within one business day with a per-turnover price.</p>
           <ul class="contact-list">
@@ -256,23 +267,25 @@
         <!-- TODO: set data-endpoint to a form backend (e.g. Formspree) to receive submissions. Without it, the form opens the visitor's email app. -->
         <form class="quote-form" id="quote-form" data-endpoint="" data-email="hello@petoskeyturnover.com" novalidate>
           <div class="field-row">
-            <label class="field">
-              <span>Name</span>
-              <input type="text" name="name" autocomplete="name" required>
-            </label>
-            <label class="field">
-              <span>Email</span>
-              <input type="email" name="email" autocomplete="email" required>
-            </label>
+            <div class="field">
+              <label for="f-name">Name</label>
+              <input id="f-name" type="text" name="name" autocomplete="name" required aria-describedby="f-name-err" data-error="Enter your name.">
+              <p class="field-error" id="f-name-err"></p>
+            </div>
+            <div class="field">
+              <label for="f-email">Email</label>
+              <input id="f-email" type="email" name="email" autocomplete="email" required aria-describedby="f-email-err" data-error="Enter an email address like name@example.com.">
+              <p class="field-error" id="f-email-err"></p>
+            </div>
           </div>
           <div class="field-row">
-            <label class="field">
-              <span>Phone <em>(optional)</em></span>
-              <input type="tel" name="phone" autocomplete="tel">
-            </label>
-            <label class="field">
-              <span>Property town</span>
-              <select name="town" required>
+            <div class="field">
+              <label for="f-phone">Phone <em>(optional)</em></label>
+              <input id="f-phone" type="tel" name="phone" autocomplete="tel">
+            </div>
+            <div class="field">
+              <label for="f-town">Property town</label>
+              <select id="f-town" name="town" required aria-describedby="f-town-err" data-error="Choose the town the rental is in, or Other.">
                 <option value="">Choose a town</option>
                 <option>Petoskey</option>
                 <option>Harbor Springs</option>
@@ -285,17 +298,20 @@
                 <option>Conway</option>
                 <option>Other</option>
               </select>
-            </label>
+              <p class="field-error" id="f-town-err"></p>
+            </div>
           </div>
           <div class="field-row">
-            <label class="field">
-              <span>Bedrooms</span>
-              <input type="number" name="bedrooms" min="0" max="20" inputmode="numeric" required>
-            </label>
-            <label class="field">
-              <span>Bathrooms</span>
-              <input type="number" name="bathrooms" min="0" max="20" step="0.5" inputmode="decimal" required>
-            </label>
+            <div class="field">
+              <label for="f-bed">Bedrooms</label>
+              <input id="f-bed" type="number" name="bedrooms" min="0" max="20" inputmode="numeric" required aria-describedby="f-bed-err" data-error="Enter a number of bedrooms from 0 to 20.">
+              <p class="field-error" id="f-bed-err"></p>
+            </div>
+            <div class="field">
+              <label for="f-bath">Bathrooms</label>
+              <input id="f-bath" type="number" name="bathrooms" min="0" max="20" step="0.5" inputmode="decimal" required aria-describedby="f-bath-err" data-error="Enter bathrooms from 0 to 20 (half baths like 2.5 are fine).">
+              <p class="field-error" id="f-bath-err"></p>
+            </div>
           </div>
           <fieldset class="field checks">
             <legend>Services you're interested in</legend>
@@ -305,10 +321,10 @@
             <label><input type="checkbox" name="services" value="Deep clean"> Deep clean</label>
             <label><input type="checkbox" name="services" value="Seasonal open/close"> Seasonal open/close</label>
           </fieldset>
-          <label class="field">
-            <span>Anything else? <em>(optional)</em></span>
-            <textarea name="message" rows="4" placeholder="Turnovers per month, hot tub, pets allowed, start date…"></textarea>
-          </label>
+          <div class="field">
+            <label for="f-msg">Anything else? <em>(optional)</em></label>
+            <textarea id="f-msg" name="message" rows="4" placeholder="Turnovers per month, hot tub, pets allowed, start date…"></textarea>
+          </div>
           <button class="btn btn-block" type="submit">Request my quote</button>
           <p class="form-status" role="status" aria-live="polite"></p>
         </form>

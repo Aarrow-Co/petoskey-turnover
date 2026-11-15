@@ -26,7 +26,9 @@ Search `index.html` for `TODO`:
 
 - **Contact details**: the phone number, email and hours are placeholders.
 - **Quote form backend**: set `data-endpoint` on `#quote-form` to a form service URL (Formspree, Basin, Getform, etc.). Until it is set, submitting the form opens the visitor's email app with the details pre-filled and addressed to `data-email`.
-- **Service area and services**: adjust the town list and service cards to match what the business offers.
+- **Claims**: the "Local, consistent, and accountable" list (insured, background-checked, consistent crews) must match what the business can actually promise.
+- **Service area and services**: adjust the town lists (hero quote starter, service area, and quote form) and the services list to match what the business offers.
+- **Sample report**: the "Lakeview Cottage" card in the hero is labelled as a sample; swap in a real (anonymised) report if you have one.
 
 ## Deploy
 
