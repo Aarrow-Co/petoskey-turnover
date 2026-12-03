@@ -26,10 +26,8 @@ Search `index.html` for `TODO`:
 
 - **Phone number**: hidden until the 231-area Google Voice number is ready; the quote form is the main way to get in touch. To add it, uncomment the Phone line in the contact list in `index.html` (search for `TODO: phone`) and add `"telephone"` to the JSON-LD block in `<head>`.
 - **Contact details**: the email shown on the page is aarrowco@gmail.com. Hours are Monday to Friday, 9 AM to 5 PM, on the page and in the JSON-LD `openingHoursSpecification`; change both together.
-- **Quote form**: submissions (the full form, plus the town and bedrooms carried over from the hero quote starter) are sent through [FormSubmit](https://formsubmit.co) and emailed to aarrowco@gmail.com. No account is needed, but:
-  1. **Activate it.** The first submission does not get delivered: FormSubmit sends an activation email to aarrowco@gmail.com, and that link has to be confirmed before any quote requests arrive. Send one test request after deploying to trigger it.
-  2. **Hide the address.** The activation email also gives a random-string alias. Replace the address in `data-endpoint` on `#quote-form` with it (`https://formsubmit.co/ajax/<alias>`) so the address no longer appears in the form's code. (It is still shown on purpose as the contact email and used for the backup email link.)
-  
+- **Quote form**: submissions (the full form, plus the town and bedrooms carried over from the hero quote starter) are sent through [FormSubmit](https://formsubmit.co) and emailed to aarrowco@gmail.com. The form is activated, and `data-endpoint` on `#quote-form` uses FormSubmit's alias (`https://formsubmit.co/ajax/7981d018630e48e4243696763c2a5ced`) so the address doesn't appear in the form's code. (It is still shown on purpose as the contact email and used for the backup email link.) To send submissions somewhere else, point the endpoint at the new address and confirm FormSubmit's activation email again.
+
   If sending fails, the form keeps everything the visitor typed and offers a pre-filled email to `data-email` (aarrowco@gmail.com) instead. If `data-endpoint` is emptied, the form falls back to opening the visitor's email app.
 - **Claims**: the "Local and accountable" list should only promise what the business can deliver.
 - **Service area and services**: adjust the town lists (hero quote starter, service area, and quote form) and the services list to match what the business offers.

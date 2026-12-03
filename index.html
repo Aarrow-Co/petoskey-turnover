@@ -269,11 +269,9 @@
           </ul>
         </div>
 
-        <!-- Submissions go to FormSubmit, which emails them to the owner.
-             TODO: the first submission sends an activation email to aarrowco@gmail.com; confirm it or nothing is delivered.
-             TODO: that email includes a random-string alias. Replace the address in data-endpoint with it
-                   (https://formsubmit.co/ajax/<alias>) so the address is no longer in the page code. -->
-        <form class="quote-form" id="quote-form" data-endpoint="https://formsubmit.co/ajax/aarrowco@gmail.com" data-email="aarrowco@gmail.com" novalidate>
+        <!-- Submissions go to FormSubmit, which emails them to the owner. The endpoint uses
+             FormSubmit's alias for the activated address, so the address itself isn't in the form code. -->
+        <form class="quote-form" id="quote-form" data-endpoint="https://formsubmit.co/ajax/7981d018630e48e4243696763c2a5ced" data-email="aarrowco@gmail.com" novalidate>
           <!-- Spam trap: hidden from people, bots fill it in and FormSubmit drops the submission -->
           <input type="text" name="_honey" class="honey" tabindex="-1" autocomplete="off" aria-hidden="true">
           <div class="field-row">
