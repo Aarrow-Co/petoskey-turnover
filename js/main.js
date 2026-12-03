@@ -120,7 +120,7 @@
     // No form service configured: hand off to the visitor's email app.
     if (!endpoint) {
       window.location.href = mailtoFor(data);
-      setStatus(`Your email app should open with the details filled in. If it doesn't, email ${email}.`, "ok");
+      setStatus(`Your email app should open with the details filled in. If it doesn't, email ${email} or call (616) 330-5645.`, "ok");
       return;
     }
 
