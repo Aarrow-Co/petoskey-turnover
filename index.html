@@ -21,7 +21,14 @@
     "name": "Petoskey Turnover",
     "description": "Turnover cleaning for vacation and short-term rentals in Northern Michigan.",
     "areaServed": ["Petoskey", "Harbor Springs", "Bay View", "Bay Harbor", "Charlevoix", "Boyne City", "Walloon Lake", "Alanson", "Conway"],
-    "address": { "@type": "PostalAddress", "addressLocality": "Petoskey", "addressRegion": "MI", "addressCountry": "US" }
+    "address": { "@type": "PostalAddress", "addressLocality": "Petoskey", "addressRegion": "MI", "addressCountry": "US" },
+    "email": "aarrowco@gmail.com",
+    "openingHoursSpecification": [{
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+      "opens": "09:00",
+      "closes": "17:00"
+    }]
   }
   </script>
 </head>
@@ -178,18 +185,15 @@
     </section>
 
     <!-- WHY US -->
-    <!-- TODO: confirm these claims (insurance, background checks, crews) match the business before launch -->
     <section class="section">
       <div class="container why">
         <div class="why-copy">
-          <h2>Local, consistent, and accountable</h2>
+          <h2>Local and accountable</h2>
           <p>Northern Michigan rentals have their own rhythm: packed summer weekends, fall color weekends, ski season and quiet shoulder months. We're based here, so we plan around it.</p>
         </div>
         <ul class="why-list">
-          <li><strong>Consistent crews.</strong> The same people learn your property and how you like it.</li>
           <li><strong>Peak-season ready.</strong> Saturday-to-Saturday changeovers and back-to-back bookings are what we do.</li>
-          <li><strong>Insured and background-checked.</strong> Every team member, every visit.</li>
-          <li><strong>Clear communication.</strong> One point of contact, and fast answers by text or email.</li>
+          <li><strong>Clear communication.</strong> One point of contact, and fast answers by email.</li>
         </ul>
       </div>
     </section>
@@ -255,12 +259,13 @@
       <div class="container quote">
         <div class="quote-copy">
           <h2>Tell us about your rental</h2>
-          <p>Share a few details and we'll reply within one business day with a per-turnover price.</p>
+          <p>This form is the quickest way to reach us. Share a few details and we'll reply within one business day with a per-turnover price.</p>
           <ul class="contact-list">
-            <!-- TODO: phone is a placeholder until the 231 Google Voice number is set up; hours are a placeholder too -->
-            <li><span>Phone</span> <a href="tel:+12315550100">(231) 555-0100</a></li>
+            <!-- TODO: phone hidden until the 231 Google Voice number is ready. Put the real number in and uncomment:
+            <li><span>Phone</span> <a href="tel:+1231XXXXXXX">(231) XXX-XXXX</a></li>
+            Also add "telephone" to the JSON-LD in <head>. -->
             <li><span>Email</span> <a href="mailto:aarrowco@gmail.com">aarrowco@gmail.com</a></li>
-            <li><span>Hours</span> 7 days a week, 8 AM to 6 PM</li>
+            <li><span>Hours</span> Monday to Friday, 9 AM to 5 PM</li>
           </ul>
         </div>
 
