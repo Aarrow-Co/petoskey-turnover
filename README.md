@@ -37,4 +37,6 @@ Search `index.html` for `TODO`:
 
 ## Deploy
 
-Any static host works: GitHub Pages, Netlify or Cloudflare Pages. Point it at the repository root; no build command is needed.
+The site is set up for GitHub Pages from the `main` branch (the empty `.nojekyll` file makes Pages serve the files as-is). To turn it on: repository **Settings → Pages → Build and deployment**, Source **Deploy from a branch**, branch **main**, folder **/ (root)**. The site then appears at `https://aarrow-co.github.io/petoskey-turnover/` within a few minutes. Publishing Pages from a private repository needs a paid GitHub plan; on a free plan the repository has to be public.
+
+Any other static host (Netlify, Cloudflare Pages) also works: point it at the repository root; no build command is needed.
